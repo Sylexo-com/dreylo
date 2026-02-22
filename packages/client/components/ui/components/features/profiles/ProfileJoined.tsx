@@ -19,14 +19,12 @@ export function ProfileJoined(props: { user: User; member?: ServerMember }) {
         <Trans>Joined</Trans>
       </Text>
       <Text class="label">
-        <OverflowingText>Stoat</OverflowingText>
-        {/* <Trans>Account Created</Trans> */}
+        <OverflowingText>Dreylo</OverflowingText>
       </Text>
       <Text>{dayjs(props.user.createdAt).format("DD MMM YYYY")}</Text>
       <Show when={props.member}>
         <Text class="label">
           <OverflowingText>{props.member!.server!.name}</OverflowingText>
-          {/* <Trans>Member Since</Trans> */}
         </Text>
         <Text>{dayjs(props.member!.joinedAt).format("DD MMM YYYY")}</Text>
       </Show>

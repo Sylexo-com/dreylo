@@ -27,6 +27,7 @@ import {
   main,
 } from "@revolt/ui";
 import { VoiceChannelCallCardMount } from "@revolt/ui/components/features/voice/callCard/VoiceCallCard";
+import { focusedTrack } from "@revolt/ui/components/features/voice/callCard/VoiceCallCardActiveRoom";
 
 import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
@@ -181,6 +182,7 @@ export function TextChannel(props: ChannelPageProps) {
             <VoiceChannelCallCardMount channel={props.channel} />
           </Show>
 
+          <Show when={!(props.channel.isVoice && focusedTrack())}>
           <Messages
             channel={props.channel}
             lastReadId={lastId}
@@ -207,6 +209,7 @@ export function TextChannel(props: ChannelPageProps) {
             channel={props.channel}
             onMessageSend={() => jumpToBottomRef?.()}
           />
+          </Show>
         </main>
         <Show
           when={

@@ -33,6 +33,7 @@ import {
   ContextMenuDivider,
   ContextMenuSubMenu,
 } from "./ContextMenu";
+import { emitCreateFolder } from "../folderEvents";
 
 /**
  * Context menu for servers
@@ -298,6 +299,10 @@ export function ServerContextMenu(props: { server: Server }) {
         <ContextMenuDivider />
       </Show>
 
+      <ContextMenuButton icon={MdMarkChatRead} onClick={() => emitCreateFolder(props.server.id)}>
+        Add to Folder
+      </ContextMenuButton>
+      <ContextMenuDivider />
       <ContextMenuButton icon={MdReport} onClick={report} destructive>
         <Trans>Report server</Trans>
       </ContextMenuButton>

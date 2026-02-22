@@ -483,7 +483,15 @@ function Entry(
   );
 
   return (
-    <a href={`/server/${props.channel.serverId}/channel/${props.channel.id}`}>
+<a 
+  href={`/server/${props.channel.serverId}/channel/${props.channel.id}`}
+  onDblClick={(e) => {
+    if (props.channel.isVoice && !inCall()) {
+      e.preventDefault();
+      voice.connect(props.channel);
+    }
+  }}
+>
       <Column gap="sm">
         <MenuButton
           use:floating={props.menuGenerator(props.channel)}

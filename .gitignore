@@ -1,11 +1,37 @@
-node_modules
-coverage
-dist
+# Dependencies
+node_modules/
+.pnpm-store/
 
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.secret
+config.local.*
+
+# Logs
 *.log
+logs/
 
-.env*
-!.env.example
-.vercel
+# OS
+.DS_Store
+Thumbs.db
 
-.idea
+# Docker volumes / data
+data/
+
+# IDE
+.vscode/
+.idea/
+
+# Backup files
+*_original.tsx
+*_original.ts
+*_orig.tsx
+*_nreorig.tsx

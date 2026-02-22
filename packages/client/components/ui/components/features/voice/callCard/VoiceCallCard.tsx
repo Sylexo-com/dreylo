@@ -20,7 +20,7 @@ import { styled } from "styled-system/jsx";
 
 import { InRoom, useVoice } from "@revolt/rtc";
 
-import { VoiceCallCardActiveRoom } from "./VoiceCallCardActiveRoom";
+import { VoiceCallCardActiveRoom, focusedTrack } from "./VoiceCallCardActiveRoom";
 import { VoiceCallCardPiP } from "./VoiceCallCardPiP";
 import { VoiceCallCardPreview } from "./VoiceCallCardPreview";
 
@@ -277,10 +277,18 @@ export function VoiceChannelCallCardMount(props: { channel: Channel }) {
 function VoiceCallCard(props: { channel: Channel }) {
   const voice = useVoice();
   const inCall = () => voice.channel()?.id === props.channel.id;
+  const isFullscreen = () => inCall() && !!focusedTrack();
 
   return (
     <Base>
-      <Card active={inCall()}>
+      <Card
+        active={inCall()}
+        style={isFullscreen() ? {
+          height: "calc(100vh - var(--header-height, 56px) - var(--gap-md) * 2)",
+          "z-index": "50",
+          position: "relative",
+        } : {}}
+      >
         <Show
           when={inCall()}
           fallback={<VoiceCallCardPreview channel={props.channel} />}

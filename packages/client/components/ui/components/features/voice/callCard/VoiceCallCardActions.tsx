@@ -59,32 +59,32 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           <Symbol>headset_off</Symbol>
         </Show>
       </IconButton>
-      <IconButton
-        size={props.size}
-        variant={"tonal"}
-        use:floating={{
-          tooltip: {
-            placement: "top",
-            content: "Coming soon! 👀",
-          },
-        }}
-        isDisabled
-      >
-        <Symbol>camera_video</Symbol>
-      </IconButton>
-      <IconButton
-        size={props.size}
-        variant={"tonal"}
-        use:floating={{
-          tooltip: {
-            placement: "top",
-            content: "Coming soon! 👀",
-          },
-        }}
-        isDisabled
-      >
-        <Symbol>screen_share</Symbol>
-      </IconButton>
+<IconButton
+  size={props.size}
+  variant={voice.video() ? "filled" : "tonal"}
+  onPress={() => voice.toggleCamera()}
+  use:floating={{
+    tooltip: {
+      placement: "top",
+      content: t`Toggle camera`,
+    },
+  }}
+>
+  <Symbol>camera_video</Symbol>
+</IconButton>
+<IconButton
+  size={props.size}
+  variant={voice.screenshare() ? "filled" : "tonal"}
+  onPress={() => voice.toggleScreenshare()}
+  use:floating={{
+    tooltip: {
+      placement: "top",
+      content: t`Share screen`,
+    },
+  }}
+>
+  <Symbol>screen_share</Symbol>
+</IconButton>
       <Button
         size={props.size}
         variant="_error"

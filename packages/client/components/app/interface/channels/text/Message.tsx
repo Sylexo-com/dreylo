@@ -79,17 +79,20 @@ export function Message(props: Props) {
   /**
    * Determine whether this message only contains a GIF
    */
-  const isOnlyGIF = () =>
+const isOnlyGIF = () =>
     props.message.embeds &&
     props.message.embeds.length === 1 &&
-    props.message.embeds[0].type === "Website" &&
-    ((props.message.embeds[0] as WebsiteEmbed).specialContent?.type === "GIF" ||
-      (props.message.embeds[0] as WebsiteEmbed).originalUrl?.startsWith(
-        "https://tenor.com",
-      )) &&
+    (
+      (props.message.embeds[0].type === "Website" &&
+        ((props.message.embeds[0] as WebsiteEmbed).specialContent?.type === "GIF" ||
+          (props.message.embeds[0] as WebsiteEmbed).originalUrl?.startsWith("https://tenor.com") ||
+          (props.message.embeds[0] as WebsiteEmbed).originalUrl?.startsWith("https://static.klipy.com")))
+      ||
+      (props.message.embeds[0].type === "Image" &&
+        (props.message.embeds[0] as any).url?.startsWith("https://static.klipy.com"))
+    ) &&
     props.message.content &&
     !props.message.content.replace(RE_URL, "").length;
-
   /**
    * React with an emoji
    * @param emoji Emoji

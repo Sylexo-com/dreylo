@@ -87,9 +87,8 @@ export function UserProfileEditor(props: Props) {
   }
 
   async function onSubmit() {
-    const changes: API.DataEditUser = {
-      remove: [],
-    };
+    const changes: API.DataEditUser = {};
+    changes.remove = [];
 
     if (editGroup.controls.displayName.isDirty) {
       changes.display_name = editGroup.controls.displayName.value.trim();
@@ -135,7 +134,21 @@ export function UserProfileEditor(props: Props) {
       }
     }
 
+    if (changes.remove?.length === 0) delete changes.remove;
+    // Remove ProfileBackground separately as it may not be supported
+    const removeBanner = changes.remove?.includes("ProfileBackground");
+    if (removeBanner) {
+      changes.remove = changes.remove!.filter(f => f !== "ProfileBackground");
+      if (changes.remove.length === 0) delete changes.remove;
+    }
     await props.user.edit(changes);
+    if (removeBanner) {
+      try {
+        await props.user.edit({ remove: ["ProfileBackground"] });
+      } catch (e) {
+        console.warn("Banner removal not supported by API");
+      }
+    }
 
     if (editGroup.controls.banner.isDirty && profile.data) {
       queryClient.setQueryData(["profile", props.user.id], {

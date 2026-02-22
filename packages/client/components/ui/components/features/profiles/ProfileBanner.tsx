@@ -5,7 +5,6 @@ import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Avatar, Ripple, UserStatus, typography } from "../../design";
-import { Row } from "../../layout";
 
 export function ProfileBanner(props: {
   user: User;
@@ -16,95 +15,117 @@ export function ProfileBanner(props: {
   width: 2 | 3;
 }) {
   return (
-    <Banner
-      style={{
-        "background-image": `linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.7)), url('${props.bannerUrl}')`,
-      }}
-      isLink={typeof props.onClick !== "undefined"}
-      onClick={props.onClick}
-      width={props.width}
-    >
-      <Show when={typeof props.onClick !== "undefined"}>
-        <Ripple />
-      </Show>
+    <BannerWrapper width={props.width}>
+      <BannerImage
+        style={{
+          "background-image": props.bannerUrl
+            ? `url('${props.bannerUrl}')`
+            : undefined,
+        }}
+        isLink={typeof props.onClick !== "undefined"}
+        onClick={props.onClick}
+      >
+        <Show when={typeof props.onClick !== "undefined"}>
+          <Ripple />
+        </Show>
+      </BannerImage>
 
-      <Row align gap="lg">
-        <Avatar
-          src={props.user.animatedAvatarURL}
-          size={48}
-          holepunch="bottom-right"
-          onClick={props.onClickAvatar}
-          interactive={props.user.avatar && !!props.onClickAvatar}
-          overlay={<UserStatus.Graphic status={props.user.presence} />}
-        />
-        <UserShort>
-          <Show
-            when={
-              (props.member?.displayName ?? props.user.displayName) !==
-              props.user.username
-            }
-          >
-            <span class={css({ fontWeight: 600 })}>
-              {props.member?.displayName ?? props.user.displayName}
+      <AvatarRow>
+        <AvatarWrapper>
+          <Avatar
+            src={props.user.animatedAvatarURL}
+            size={80}
+            onClick={props.onClickAvatar}
+            interactive={props.user.avatar && !!props.onClickAvatar}
+            overlay={<UserStatus.Graphic status={props.user.presence} />}
+          />
+        </AvatarWrapper>
+      </AvatarRow>
+
+      <UserInfo>
+        <span class={css({ fontWeight: 700, fontSize: "1.1em" })}>
+          {props.member?.displayName ?? props.user.displayName ?? props.user.username}
+        </span>
+        <span class={css({ opacity: 0.6, fontSize: "0.85em" })}>
+          {props.user.username}
+          <span class={css({ fontWeight: 200 })}>#{props.user.discriminator}</span>
+          <Show when={props.user.bot}>
+            <span class={css({
+              fontSize: "0.75em",
+              background: "var(--md-sys-color-primary)",
+              color: "var(--md-sys-color-on-primary)",
+              borderRadius: "4px",
+              padding: "1px 5px",
+              fontWeight: 600,
+              marginInlineStart: "6px",
+              verticalAlign: "middle"
+            })}>
+              APP
             </span>
           </Show>
-          <span>
-            {props.user.username}
-            <span class={css({ fontWeight: 200 })}>
-              #{props.user.discriminator}
-            </span>
-          </span>
-        </UserShort>
-      </Row>
-    </Banner>
+        </span>
+      </UserInfo>
+    </BannerWrapper>
   );
 }
 
-const Banner = styled("div", {
+const BannerWrapper = styled("div", {
   base: {
-    // for <Ripple />:
-    position: "relative",
-
-    userSelect: "none",
-
-    height: "120px",
-    padding: "var(--gap-lg)",
-
     display: "flex",
     flexDirection: "column",
-    justifyContent: "end",
-
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-
     borderRadius: "var(--borderRadius-xl)",
-
-    color: "white",
+    overflow: "hidden",
+    background: "var(--md-sys-color-surface-container)",
   },
   variants: {
     width: {
-      3: {
-        gridColumn: "1 / 4",
-      },
-      2: {
-        gridColumn: "1 / 3",
-      },
-    },
-    isLink: {
-      true: {
-        cursor: "pointer",
-      },
+      3: { gridColumn: "1 / 4" },
+      2: { gridColumn: "1 / 3" },
     },
   },
 });
 
-const UserShort = styled("div", {
+const BannerImage = styled("div", {
   base: {
-    ...typography.raw(),
+    position: "relative",
+    height: "120px",
+    background: "linear-gradient(135deg, #5865F2 0%, #7B68EE 50%, #9B59B6 100%)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  },
+  variants: {
+    isLink: {
+      true: { cursor: "pointer" },
+    },
+  },
+});
 
+const AvatarRow = styled("div", {
+  base: {
+    padding: "0 16px",
+    marginTop: "-40px",
     display: "flex",
-    lineHeight: "1em",
-    gap: "var(--gap-xs)",
+    alignItems: "flex-end",
+    "& > *": {
+      borderRadius: "50%",
+      border: "4px solid var(--md-sys-color-surface-container)",
+      background: "var(--md-sys-color-surface-container)",
+    },
+  },
+});
+
+const AvatarWrapper = styled("div", {
+  base: {
+    borderRadius: "50%",
+  },
+});
+
+const UserInfo = styled("div", {
+  base: {
+    padding: "8px 16px 16px",
+    display: "flex",
     flexDirection: "column",
+    gap: "2px",
+    color: "var(--md-sys-color-on-surface)",
   },
 });

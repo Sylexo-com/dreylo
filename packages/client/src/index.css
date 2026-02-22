@@ -1,1 +1,11 @@
 @layer reset, base, tokens, recipes, utilities;
+
+/* Dreylo - Animated Avatar Ring */
+@keyframes dreylo-ring-spin {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.dreylo-ring-animated {
+  animation: dreylo-ring-spin 3s linear infinite;
+}

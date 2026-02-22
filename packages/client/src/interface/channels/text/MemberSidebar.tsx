@@ -20,6 +20,7 @@ import {
   Username,
   typography,
 } from "@revolt/ui";
+import { useDreyloProfile, getAvatarRingStyle } from "../../../../components/ui/components/features/profiles/useDreyloProfile";
 
 interface Props {
   /**
@@ -255,7 +256,7 @@ export function ServerMemberSidebar(props: Props) {
         <VirtualContainer
           items={elements()}
           scrollTarget={props.scrollTargetElement}
-          itemSize={{ height: 42 }}
+          itemSize={{ height: 48 }}
         >
           {(item) => (
             <div
@@ -302,7 +303,7 @@ export function GroupMemberSidebar(props: Props) {
             a.displayName.localeCompare(b.displayName),
           )}
           scrollTarget={props.scrollTargetElement}
-          itemSize={{ height: 42 }}
+          itemSize={{ height: 48 }}
         >
           {(item) => (
             <div
@@ -380,6 +381,8 @@ const NameStatusStack = styled("div", {
  */
 function Member(props: { user?: User; member?: ServerMember }) {
   const { t } = useLingui();
+  const userId = () => (props.user ?? props.member?.user)?.id;
+  const dreylo = useDreyloProfile(userId);
 
   /**
    * Create user information
@@ -416,16 +419,18 @@ function Member(props: { user?: User; member?: ServerMember }) {
           (props.user ?? props.member?.user)?.online ? "active" : "muted"
         }
         icon={
-          <Avatar
-            src={user().avatar}
-            size={32}
-            holepunch="bottom-right"
-            overlay={
-              <UserStatus.Graphic
-                status={(props.user ?? props.member?.user)?.presence}
-              />
-            }
-          />
+          <div style={{ "border-radius": "50%", ...getAvatarRingStyle(dreylo(), "var(--md-sys-color-surface)") }}>
+            <Avatar
+              src={user().avatar}
+              size={36}
+              holepunch="bottom-right"
+              overlay={
+                <UserStatus.Graphic
+                  status={(props.user ?? props.member?.user)?.presence}
+                />
+              }
+            />
+          </div>
         }
       >
         <NameStatusStack>

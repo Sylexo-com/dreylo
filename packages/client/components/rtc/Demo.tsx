@@ -1,4 +1,4 @@
-import { Match, Show, Switch } from "solid-js";
+import { Match, Show, Switch, createSignal } from "solid-js";
 import {
   TrackLoop,
   TrackReference,
@@ -133,9 +133,28 @@ export function LeParticipant() {
   const isSpeaking = useIsSpeaking(participant);
 
   const user = useUser(participant.identity);
+  const [fullscreen, setFullscreen] = createSignal(false);
 
   return (
-    <Tile speaking={isSpeaking() ? "yes" : undefined}>
+<Tile
+  speaking={isSpeaking() ? "yes" : undefined}
+  onClick={() => {
+    if (isTrackReference(track) &&
+        (track.source === Track.Source.ScreenShare ||
+         track.source === Track.Source.Camera)) {
+      setFullscreen(f => !f);
+    }
+  }}
+  style={{
+    position: fullscreen() ? "fixed" : undefined,
+    top: fullscreen() ? "0" : undefined,
+    left: fullscreen() ? "0" : undefined,
+    width: fullscreen() ? "100vw" : undefined,
+    height: fullscreen() ? "100vh" : undefined,
+    "z-index": fullscreen() ? "9999" : undefined,
+    cursor: isTrackReference(track) ? "pointer" : undefined,
+  }}
+>
       {/*{participant.identity}<br/>muted? {isMuted() ? 'yes' : 'no'}*/}
       <Switch
         fallback={

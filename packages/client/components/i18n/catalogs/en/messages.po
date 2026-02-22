@@ -1086,12 +1086,12 @@ msgid "Donate"
 msgstr "Donate"
 
 #: src/interface/Home.tsx
-msgid "Donate to Stoat"
-msgstr "Donate to Stoat"
+msgid "Donate to Dreylo"
+msgstr "Donate to Dreylo"
 
 #: components/ui/components/features/profiles/ProfileBadges.tsx
-msgid "Donated to Stoat"
-msgstr "Donated to Stoat"
+msgid "Donated to Dreylo"
+msgstr "Donated to Dreylo"
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Done"
@@ -1324,8 +1324,8 @@ msgid "Get active recovery codes"
 msgstr "Get active recovery codes"
 
 #: src/interface/Home.tsx
-msgid "Give feedback on Stoat"
-msgstr "Give feedback on Stoat"
+msgid "Give feedback on Dreylo"
+msgstr "Give feedback on Dreylo"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Give us some detail"

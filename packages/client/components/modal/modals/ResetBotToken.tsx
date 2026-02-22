@@ -13,10 +13,13 @@ export function ResetBotTokenModal(
   props: DialogProps & Modals & { type: "reset_bot_token" },
 ) {
   const { showError } = useModals();
-  const resetToken = useMutation(() => ({
-    mutationFn: () => props.bot.edit({ remove: ["Token"] }),
-    onError: showError,
-  }));
+const resetToken = useMutation(() => ({
+mutationFn: async () => {
+  await props.bot.edit({ remove: ["Token"] });
+  await props.bot.client.bots.forceRefetch(props.bot.id);
+},
+  onError: showError,
+}));
 
   return (
     <Dialog

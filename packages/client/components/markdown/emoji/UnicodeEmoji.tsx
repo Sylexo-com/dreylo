@@ -4,7 +4,7 @@ import emojiRegex from "emoji-regex";
 
 import { EmojiBase, toCodepoint } from ".";
 
-export type UnicodeEmojiPacks =
+export type UnicodeEmojiPacks  =
   | "fluent-3d"
   | "fluent-color"
   | "fluent-flat"
@@ -61,9 +61,16 @@ export const startsWithPackPUA = (emoji: string) => {
 };
 
 export function unicodeEmojiUrl(
-  pack: UnicodeEmojiPacks = "fluent-3d",
+  pack: UnicodeEmojiPacks = "twemoji",
   text: string,
 ) {
+  if (pack === "twemoji") {
+    const codepoint = toCodepoint(text)
+      .split("-")
+      .filter(c => c !== "fe0f")
+      .join("-");
+    return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${codepoint}.svg`;
+  }
   return `https://static.stoat.chat/emoji/${pack}/${toCodepoint(text)}.svg?v=1`;
 }
 
